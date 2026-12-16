@@ -4,6 +4,8 @@ Generador de facturas comerciales (*invoices*) minimalistas estilo **Stripe / Sa
 
 Construido como una aplicación **100% *client-side***: sin backend, sin bases de datos remotas, con privacidad total sobre tu información fiscal y lista para desplegarse gratis en **Cloudflare Pages** o **Vercel**.
 
+**▶ Demo en vivo:** [tech-invoice-sga.gpazop.workers.dev](https://tech-invoice-sga.gpazop.workers.dev)
+
 > **Aviso legal:** el documento generado es una *Commercial Invoice* (documento comercial de cobro), **no** una factura electrónica tributaria. Ver [`docs/SPEC.md`](./docs/SPEC.md) §1 para el marco legal (Perú: exportación de servicios 0% IGV / recibo por honorarios; clientes locales).
 
 ---
