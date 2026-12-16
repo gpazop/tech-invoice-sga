@@ -1,0 +1,103 @@
+/* Fase 1 (MVP): el mismo componente se usa en pantalla y en impresión (docs/ARCHITECTURE.md §4). */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  /* La raíz usa min-h-screen (100vh): en impresión eso supera el área imprimible
+     (por el margen inferior de @page) y crea una página fantasma. */
+  .app-root {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  /* Oculta editor, toolbar e historial; deja solo el lienzo del invoice. */
+  .app-editor,
+  .app-chrome {
+    display: none !important;
+  }
+
+  .app-workspace {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .print-area {
+    width: 100% !important;
+  }
+
+  .print-area > div {
+    box-shadow: none !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .print-area article {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  /* Pie fijo en cada página impresa: no baja con el contenido ni genera una página extra.
+     El padding-bottom del article evita que el contenido final quede bajo el pie. */
+  .invoice-page-footer {
+    position: fixed;
+    left: 3rem;
+    right: 3rem;
+    /* Positivo: un offset negativo expulsa el pie a la siguiente página en Chrome.
+       El espacio se reserva con el padding clonado del artículo (abajo). */
+    bottom: 10mm;
+    margin: 0 !important;
+    text-align: center;
+  }
+
+  /* Padding inferior CLONADO por fragmento: box-decoration-break: clone aplica
+     el padding al final de CADA página, reservando siempre el espacio del pie
+     fijo (bottom:10mm) sin solapes. El margen de @page queda en 0 (ver InvoiceCanvas). */
+  .print-area article {
+    padding-top: 6mm !important;
+    padding-bottom: 16mm !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Notas/Términos: en impresión, columnas en línea fragmentables por línea
+     (una fila de grid es atómica y saltaba entera a la siguiente página). */
+  .invoice-notes-row {
+    display: block !important;
+  }
+
+  .invoice-notes-row > div {
+    display: inline-block !important;
+    vertical-align: top;
+    break-inside: auto !important;
+  }
+
+  .invoice-notes-row > div:first-child {
+    width: 31%;
+    padding-right: 2rem;
+  }
+
+  .invoice-notes-row > div:last-child {
+    width: 65%;
+  }
+
+  .invoice-notes-row > div:only-child {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  /* En impresión la Zona E fluye tras la tabla (sin empujarla al fondo):
+     así Notas/Términos no quedan tapados por el pie fijo ni cortados a mitad de página. */
+  .invoice-zone-e {
+    margin-top: 8mm !important;
+    padding-top: 0 !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
